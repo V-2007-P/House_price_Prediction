@@ -30,12 +30,24 @@ The project consists of three main components:
 
 ### Backend Setup
 1. Clone the repository and navigate to the project directory.
-2. Install the required Python packages:
+
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   # On Windows:
+   venv\Scripts\activate
+   # On macOS/Linux:
+   source venv/bin/activate
+   ```
+
+3. Install the required Python packages:
    ```bash
    pip install flask numpy scikit-learn
    ```
-3. Ensure that the model artifacts (`Bengalore_House_Data.pickle` and `columns.json`) are placed inside the `artifacts/` directory, as the Flask server expects them to be there.
-4. Run the Flask server:
+
+4. Ensure that the model artifacts (`Bengalore_House_Data.pickle` and `columns.json`) are placed inside the `artifacts/` directory, as the Flask server expects them to be there.
+
+5. Run the Flask server and prediction application:
    ```bash
    python server.py
    ```
