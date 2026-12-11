@@ -6,6 +6,10 @@ __data_columns = None
 __model = None
 
 def get_estimated_price(location,sqft,bhk,bath):
+    if sqft <= 0 or bhk <= 0 or bath <= 0:
+        raise ValueError("sqft, bhk, and bath must be positive values")
+    if __data_columns is None or __model is None:
+        raise RuntimeError("Artifacts are not loaded")
     try:
        loc_index = __data_columns.index(location.lower())
     except:
