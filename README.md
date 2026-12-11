@@ -11,6 +11,33 @@ The project consists of three main components:
 2. **Backend Server**: Built using Python and Flask (`server.py` and `util.py`). The backend loads the trained machine learning model and serves HTTP requests to predict the house price.
 3. **Frontend UI**: Built with HTML, CSS, and vanilla JavaScript (`app.html`, `app.css`, `app.js`). It allows users to input the required details (BHK, area, bathrooms, location) and displays the predicted price.
 
+## API Reference
+
+The backend Flask server provides the following endpoints (default base URL: `http://127.0.0.1:5000`):
+
+### 1. Get Location Names
+- **URL:** `/get_location_names`
+- **Method:** `GET`
+- **Description:** Retrieves the list of available locations for house price prediction.
+- **Response Shape:**
+  ```json
+  {
+    "locations": ["Electronic City", "Indira Nagar", "Whitefield"]
+  }
+  ```
+
+### 2. Predict Home Price
+- **URL:** `/predict_home_price`
+- **Method:** `POST`
+- **Description:** Predicts the estimated price of a house based on location and features.
+- **Request Parameters (Form Data):** `total_sqft`, `location`, `bhk`, `bath`
+- **Response Shape:**
+  ```json
+  {
+    "estimated_price": 85.5
+  }
+  ```
+
 ## Features
 - **Data Preprocessing**: Handling NA values, feature engineering (price per sqft), and dimensionality reduction for locations with fewer data points.
 - **Outlier Removal**: Removing extreme values based on business logic and standard deviation rules.
