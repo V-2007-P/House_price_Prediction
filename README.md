@@ -9,7 +9,7 @@ This project is an end-to-end Machine Learning web application that predicts hou
 The project consists of three main components:
 1. **Machine Learning Model**: The `EstatePricePrediction.ipynb` notebook contains the data science workflow. It covers data cleaning, outlier detection, feature engineering, and training a Linear Regression model using GridSearchCV for hyperparameter tuning. The final model is exported to a pickle file.
 2. **Backend Server**: Built using Python and Flask (`server.py` and `util.py`). The backend loads the trained machine learning model and serves HTTP requests to predict the house price.
-3. **Frontend UI**: Built with HTML, CSS, and vanilla JavaScript (`app.html`, `app.css`, `app.js`). It allows users to input the required details (BHK, area, bathrooms, location) and displays the predicted price.
+3. **Frontend UI**: Built with HTML, CSS, and vanilla JavaScript (`app.html`, `app.css`, `app.js`). It allows users to input the required details (BHK, area, bathrooms, location) and displays the predicted price with robust error handling and loading feedback.
 
 ## Features
 - **Data Preprocessing**: Handling NA values, feature engineering (price per sqft), and dimensionality reduction for locations with fewer data points.
