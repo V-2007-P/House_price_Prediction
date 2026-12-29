@@ -6,6 +6,9 @@ __data_columns = None
 __model = None
 
 def get_estimated_price(location,sqft,bhk,bath):
+    if not isinstance(location, str) or not location.strip():
+        raise ValueError("Location must be a non-empty string")
+    location = location.strip()
     try:
        loc_index = __data_columns.index(location.lower())
     except:
